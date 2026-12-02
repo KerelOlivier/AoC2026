@@ -9,6 +9,7 @@ include_directories(include)
 SET(SRC_FILES
 	"main.cpp"
 	"src/day1.cpp"
+	"src/day2.cpp"
 )
 
 add_executable("aoc26" ${SRC_FILES})

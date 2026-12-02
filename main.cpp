@@ -1,8 +1,8 @@
-#include <cstdint>
 #include <iostream>
 #include <string>
 
 #include "day1.hpp"
+#include "day2.hpp"
 
 int main(int argc, char **argv) {
 
@@ -29,7 +29,12 @@ int main(int argc, char **argv) {
     else
       day1::part2(path);
 		break;
-
+	case 2:
+    if (part == 1)
+      day2::part1(path);
+    else
+      day2::part2(path);
+		break;
   default:
     std::cerr << "Invalid day: " << day << std::endl;
   }
