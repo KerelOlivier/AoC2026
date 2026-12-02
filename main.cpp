@@ -1,10 +1,38 @@
+#include <cstdint>
 #include <iostream>
+#include <string>
 
-int main(int argc, char** argv){
-	
-	std::cout << "===========================" << std::endl;
-	std::cout << "Running Advent of Code 2026" << std::endl;
-	std::cout << "===========================" << std::endl;
+#include "day1.hpp"
 
-	return 0;
+int main(int argc, char **argv) {
+
+  if (argc < 4) {
+    std::cerr
+        << "Not enough arguments expected at least 3 (day, part, input_file)"
+        << std::endl;
+    return 1;
+  }
+
+  std::cout << "===========================" << std::endl;
+  std::cout << "Running Advent of Code 2026" << std::endl;
+  std::cout << "===========================" << std::endl;
+
+  int day = std::stoi(argv[1]);
+  int part = std::stoi(argv[2]);
+  std::string path = std::string(argv[3]);
+
+  std::cout << "Day " << day << " part " << part << std::endl;
+  switch (day) {
+  case 1:
+    if (part == 1)
+      day1::part1(path);
+    else
+      day1::part2(path);
+		break;
+
+  default:
+    std::cerr << "Invalid day: " << day << std::endl;
+  }
+
+  return 0;
 }
