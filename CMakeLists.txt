@@ -10,6 +10,7 @@ SET(SRC_FILES
 	"main.cpp"
 	"src/day1.cpp"
 	"src/day2.cpp"
+	"src/day3.cpp"
 )
 
 add_executable("aoc26" ${SRC_FILES})
