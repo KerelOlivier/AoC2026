@@ -28,7 +28,7 @@ std::string utils::replace_all(const std::string str, const std::string target, 
 		std::string::size_type next = str.find(target, offset);
 
 		if(next >= str.length()) return res;
-		res.replace(next, next + replacement.length(), res);
+		res.replace(next, target.length(), replacement);
 			
 		offset = next + target.length();
   }
