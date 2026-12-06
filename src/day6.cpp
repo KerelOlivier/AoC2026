@@ -7,7 +7,6 @@ void day6::part1(const std::string& path){
 
 }
 
-
 void day6::part2(const std::string& path){
 	std::ifstream stream(path);
 
