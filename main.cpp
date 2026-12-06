@@ -6,6 +6,7 @@
 #include "day3.hpp"
 #include "day4.hpp"
 #include "day5.hpp"
+#include "day6.hpp"
 
 int main(int argc, char **argv) {
 
@@ -31,31 +32,37 @@ int main(int argc, char **argv) {
       day1::part1(path);
     else
       day1::part2(path);
-		break;
-	case 2:
+    break;
+  case 2:
     if (part == 1)
       day2::part1(path);
     else
       day2::part2(path);
-		break;
-	case 3:
+    break;
+  case 3:
     if (part == 1)
       day3::part1(path);
     else
       day3::part2(path);
-		break;
-	case 4:
+    break;
+  case 4:
     if (part == 1)
       day4::part1(path);
     else
       day4::part2(path);
-		break;
-	case 5:
+    break;
+  case 5:
     if (part == 1)
       day5::part1(path);
     else
       day5::part2(path);
-		break;
+    break;
+  case 6:
+    if (part == 1)
+      day6::part1(path);
+    else
+      day6::part2(path);
+    break;
   default:
     std::cerr << "Invalid day: " << day << std::endl;
   }
