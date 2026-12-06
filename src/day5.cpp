@@ -1,12 +1,13 @@
 #include <day5.hpp>
 #include <fstream>
 #include <iostream>
+#include <stack>
 #include <unordered_set>
 #include <utils.hpp>
 #include <vector>
+
 // curr: The current display value
 // instr: The instruction
-
 uint32_t press_button(const uint32_t curr, const std::string &instr) {
   if (instr == "")
     return curr;
@@ -27,7 +28,7 @@ uint32_t press_button(const uint32_t curr, const std::string &instr) {
   } else if (instruction.find("->") < instruction.length()) {
     std::vector<std::string> vals = utils::split(instruction, "->");
     std::string c = std::to_string(curr);
-		std::string r = utils::replace_all(c, vals[0], vals[1]);
+    std::string r = utils::replace_all(c, vals[0], vals[1]);
     return std::stoi(r);
   } else {
     return curr * 10 + std::stoi(instruction);
@@ -68,5 +69,37 @@ void day5::part1(const std::string &path) {
 
 void day5::part2(const std::string &path) {
   std::ifstream stream(path);
-  std::cout << "Result: " << std::endl;
+
+  std::unordered_set<uint32_t> vals;
+
+  // Read instructions
+  std::string input;
+  std::getline(stream, input);
+  std::vector<std::string> actions = utils::split(input, " ");
+
+  std::stack<std::pair<uint32_t, std::string >> s;
+
+  for (std::string &str : actions) {
+    s.emplace(0, str);
+  }
+
+  while (!s.empty()) {
+    auto curr = s.top();
+    s.pop();
+
+    uint32_t next = press_button(curr.first, curr.second);
+    if (std::to_string(next).length() <= 4 && !vals.contains(next)) {
+			vals.insert(next);
+      for (const std::string &str : actions) {
+        s.emplace(next, str);
+      }
+    }
+  }
+
+  uint32_t res = 0;
+  for (const uint32_t &v : vals) {
+    res += v;
+  }
+
+  std::cout << "Result: " << res << std::endl;
 }
